@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, viewport-fit=cover">
+    
+    <title>FATMA AND HAMID</title>
+<link rel="apple-touch-icon" href="https://ui-avatars.com/api/?name=F+H&background=0a0a0b&color=C5A059&size=512&font-size=0.35&bold=true&display-center=true">
+<link rel="icon" type="image/png" href="https://ui-avatars.com/api/?name=F+H&background=0a0a0b&color=C5A059&size=512&font-size=0.35&bold=true&display-center=true">
+
+
+<link rel="shortcut icon" href="https://textoverimage.moesif.com/image?image_url=https%3A%2F%2Fwww.colorbook.io%2Fimagefeed%2Fpixabay%2Fblack-background-1215082_1280.jpg&text=FH&text_size=128&text_color=C5A059ff&x_align=center&y_align=center">
+
+    <meta name="apple-mobile-web-app-title" content="Nahkouu">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #0a0a0b; 
+            --accent: #C5A059; 
+            --secondary: #161618; 
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --border-gold: rgba(197, 160, 89, 0.4);
+        }
+        
+        * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+        body { background: var(--primary); color: var(--text-main); font-family: 'Poppins', sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+
+        #gatekeeper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--primary);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10000; padding: 30px; text-align: center;
+            transition: opacity 0.8s ease;
+        }
+        .gate-logo { font-size: 3.5rem; color: var(--accent); font-weight: 900; letter-spacing: 10px; margin-bottom: 20px; }
+        .gate-input { 
+            width: 100%; max-width: 300px; padding: 25px; font-size: 1.8rem; 
+            background: transparent; border: 2px solid var(--accent); 
+            border-radius: 20px; color: #fff; text-align: center; margin-bottom: 20px;
+            letter-spacing: 10px;
+        }
+        .gate-btn { 
+            width: 100%; max-width: 300px; padding: 20px; background: var(--accent); 
+            color: var(--primary); border: none; border-radius: 20px; 
+            font-weight: 900; font-size: 1.4rem; text-transform: uppercase; cursor: pointer;
+        }
+
+        #main-site { display: none; opacity: 0; transition: opacity 1s ease; }
+
+        .header { background: linear-gradient(to bottom, #1a1a1c, var(--primary)); padding: 70px 20px 50px; text-align: center; border-bottom: 2px solid var(--accent); width: 100%; }
+        h1 { font-size: 3.2rem; margin: 0; color: var(--accent); text-transform: uppercase; letter-spacing: 6px; font-weight: 900; }
+        .ticker { font-size: 14px; color: var(--accent); margin-top: 15px; font-family: monospace; background: rgba(255,255,255,0.05); display: inline-block; padding: 6px 18px; border-radius: 5px; border: 1px solid var(--border-gold); }
+
+        .container { width: 100%; padding: 10px; padding-bottom: 120px; }
+        .page { display: none; width: 100%; animation: fadeIn 0.5s ease; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card { 
+            background: var(--secondary); border: 1px solid var(--border-gold); 
+            border-radius: 40px; padding: 35px 25px; margin-bottom: 15px; 
+            text-align: center; width: 100%; box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+        }
+        h3 { font-size: 1.8rem; color: var(--accent); margin-bottom: 25px; text-transform: uppercase; font-weight: 700; letter-spacing: 2px; }
+
+        .song-card { background: linear-gradient(135deg, #0f0f10, #1a1a1c); border: 2px solid var(--accent) !important; position: relative; overflow: hidden; min-height: 220px; }
+        #lyric-box { height: 60px; display: flex; align-items: center; justify-content: center; position: relative; margin-top: 10px; }
+        .lyric-line { 
+            font-style: italic; color: #fff; font-size: 1.1rem; 
+            position: absolute; opacity: 0; transition: all 0.8s ease; 
+            transform: translateY(10px); width: 100%; text-align: center;
+        }
+        .lyric-line.active-lyric { opacity: 1; transform: translateY(0); }
+        .heartbeat { color: #ff3131; display: inline-block; animation: heart-beat 1.5s infinite; font-size: 1.5rem; margin-left: 10px; }
+        @keyframes heart-beat { 0% { transform: scale(1); } 20% { transform: scale(1.3); } 40% { transform: scale(1); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        
+        .progress-container { margin-top: 25px; background: rgba(197, 160, 89, 0.2); height: 4px; width: 80%; margin-left: 10%; border-radius: 5px; position: relative; overflow: hidden; }
+        .progress-fill { position: absolute; left: 0; top: 0; height: 100%; width: 0%; background: var(--accent); animation: playProgress 12s linear infinite; }
+        @keyframes playProgress { from { width: 0%; } to { width: 100%; } }
+
+        .tokyo-row { display: flex; align-items: center; margin-bottom: 15px; text-align: left; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 20px; border: 1px solid var(--border-gold); }
+        .tokyo-icon { font-size: 1.8rem; margin-right: 15px; }
+        .tokyo-info b { color: var(--accent); display: block; font-size: 1.1rem; }
+        .tokyo-info span { font-size: 0.85rem; color: var(--text-dim); }
+
+        .blood-moon-icon { 
+            font-size: 6rem; margin: 10px 0; display: block; color: #fff;
+            filter: drop-shadow(0 0 15px #ff0000) drop-shadow(0 0 30px #8b0000); 
+            animation: moonPulse 3s infinite ease-in-out;
+        }
+        @keyframes moonPulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+        .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+        .data-box { background: rgba(0,0,0,0.4); padding: 25px 10px; border-radius: 30px; border: 1px solid var(--border-gold); text-align: center; }
+        .data-box span { display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; }
+        .data-box b { font-size: 1.4rem; color: var(--accent); }
+        .stat-row { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 1.2rem; text-align: left; }
+        .stat-val { color: var(--accent); font-weight: 700; }
+
+        .nav { position: fixed; bottom: 0; width: 100%; background: #0a0a0b; display: flex; justify-content: space-around; padding: 15px 0 35px; border-top: 2px solid var(--accent); z-index: 999; }
+        .nav-item { color: var(--text-dim); text-align: center; flex: 1; text-decoration: none; cursor: pointer; }
+        .nav-item.active { color: var(--accent); }
+        .nav-item div { font-size: 30px; }
+        .nav-item span { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-top: 5px; }
+
+        .btn-big { width: 100%; padding: 25px; font-size: 1.5rem; font-weight: 700; border-radius: 25px; border: 1px solid var(--accent); margin: 15px 0; background: transparent; color: var(--accent); cursor: pointer; }
+        input[type="password"].mini-input { width: 100%; padding: 20px; font-size: 1.3rem; border-radius: 20px; border: 1px solid var(--accent); background: #000; color: #fff; text-align: center; }
+
+        .profile-ring { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--accent); margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 3rem; background: radial-gradient(circle, #222, #000); }
+        .rank-badge { background: var(--accent); color: #000; padding: 4px 12px; border-radius: 5px; font-weight: 900; font-size: 0.75rem; vertical-align: middle; }
+    </style>
+</head>
+<body>
+
+<div id="gatekeeper">
+    <div class="gate-logo">NAHKOUU</div>
+    <div class="gate-label" style="color:var(--accent); letter-spacing:3px;">ENTER PIN</div>
+    <input type="password" id="main-pass" class="gate-input" placeholder="••••" maxlength="4">
+    <button class="gate-btn" onclick="checkGate()">Access Vault</button>
+</div>
+
+<div id="main-site">
+    <div class="header">
+        <h1>NAHKOUU</h1>
+        <div class="ticker" id="fatma-sec"></div>
+    </div>
+
+    <div class="container">
+        <div id="home" class="page active">
+            <div class="card" style="background: linear-gradient(145deg, #1c1c1e, #0a0a0b); border: 2px solid var(--accent); text-align: left;">
+                <h3 style="text-align: center;">AUG 19: THE FIRST LOOK</h3>
+                <div style="background: rgba(197, 160, 89, 0.05); padding: 20px; border-radius: 20px; border-left: 6px solid var(--accent); margin-top: 15px;">
+                    <b>Red McQueen Top</b>
+                    <p>Speeding into my heart from day one.</p>
+                </div>
+                <div style="background: rgba(197, 160, 89, 0.05); padding: 20px; border-radius: 20px; border-left: 6px solid var(--accent); margin-top: 15px;">
+                    <b>Baggy Jeans Vibe</b>
+                    <p>The perfect look for the perfect girl.</p>
+                </div>
+            </div>
+<div class="card" style="border: 2px solid var(--accent); background: radial-gradient(circle at top, #1a1a1c, #0a0a0b); position: relative; overflow: hidden;">
+    
+    <h3 style="margin-bottom: 15px; letter-spacing: 3px;">Relationship Duration ⏳</h3>
+    
+    <div id="rel-timer" style="
+        font-size: 2.2rem; 
+        color: var(--accent); 
+        font-weight: 900; 
+        letter-spacing: -1px; 
+        text-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
+        margin: 10px 0;">
+        00d 00h 00m 00s
+    </div>
+
+    <div style="
+        margin-top: 15px; 
+        padding: 10px 20px; 
+        background: rgba(197, 160, 89, 0.1); 
+        border-radius: 15px; 
+        display: inline-block;
+        border: 1px solid rgba(197, 160, 89, 0.2);">
+        <span style="color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700;">
+            Since: 21 March 2025 | 05:15
+        </span>
+    </div>
+
+    <div style="position: absolute; bottom: -20px; right: -20px; font-size: 5rem; opacity: 0.05; transform: rotate(-15deg);">❤️</div>
+</div>
+
+<script>
+    function updateRelationshipCounter() {
+        // Date de début précise : 21 Mars 2025 à 05:15
+        const startDate = new Date("March 21, 2025 05:15:00").getTime();
+        const now = new Date().getTime();
+        
+        const diff = now - startDate;
+
+        // Calculs temps
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        // Affichage avec formatage 00 (ex: 05h au lieu de 5h)
+        const timerString = `${days}d ${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}m ${seconds.toString().padStart(2, '0')}s`;
+        
+        // Mise à jour de l'élément HTML
+        const display = document.getElementById('rel-timer');
+        if (display) {
+            display.innerText = timerString;
+        }
+    }
+
+    // Rafraîchissement chaque seconde
+    setInterval(updateRelationshipCounter, 1000);
+
+    // Lancement immédiat
+    updateRelationshipCounter();
+</script>
+
+            <div class="card">
+                <h3>Tokyo Plan 🇯🇵</h3>
+                <div class="tokyo-row"><div class="tokyo-icon">✈️</div><div class="tokyo-info"><b>The Flight</b><span>Nabeul to Narita. Long but worth it.</span></div></div>
+                <div class="tokyo-row"><div class="tokyo-icon">🍜</div><div class="tokyo-info"><b>Shibuya Ramen</b><span>Midnight noodles in the neon lights.</span></div></div>
+                <div class="tokyo-row"><div class="tokyo-icon">🎡</div><div class="tokyo-info"><b>DisneySea</b><span>Making your princess dreams real.</span></div></div>
+            </div>
+
+            <div class="card song-card">
+                <span style="font-size: 0.8rem; color: var(--accent); letter-spacing: 2px; font-weight: 900;">NOW PLAYING</span>
+                <h3 style="margin: 10px 0;">Those Eyes <span class="heartbeat">♥</span></h3>
+                <div id="lyric-box">
+                    <span class="lyric-line active-lyric">"All of the small things that you do,"</span>
+                    <span class="lyric-line">"Are what remind me why I fell for you..."</span>
+                    <span class="lyric-line">"And when we're apart and I'm missing you,"</span>
+                    <span class="lyric-line">"I close my eyes and all I see is you."</span>
+                </div>
+                <div class="progress-container"><div class="progress-fill"></div></div>
+            </div>
+
+            <div class="card" style="background: radial-gradient(circle at center, #1a1a1c, #000); border-color: var(--border-gold);">
+                <h3 style="text-align: center;">Under One Moon</h3>
+                <span class="blood-moon-icon">🌑</span>
+                <p style="font-size: 1.6rem; font-weight: 700; color: var(--accent);">Nabeul ↔️ Djerba</p>
+                <p style="font-size: 1.1rem; color: #ddd;">From Nabeul to Djerba, we look at the same sky.</p>
+                <p style="color: #ff3131; font-weight: bold; font-size: 1rem; margin-top: 5px; text-shadow: 0 0 10px rgba(255,0,0,0.5);">"Rarer than a Blood Moon."</p>
+            </div>
+            <div class="card">
+                <h3>Anniversary ⏳</h3>
+                <div id="countdown" style="font-size: 5rem; color: var(--accent); font-weight: 900;"></div>
+                <p style="font-size: 1.5rem; color: var(--text-dim);">Days until March 21st</p>
+            </div>
+        </div>
+
+        <div id="data" class="page">
+            <div class="card">
+                <h3>Identity Matrix 👤</h3>
+                <div class="data-grid">
+                    <div class="data-box"><span>Subject</span><b>Fatma</b></div>
+                    <div class="data-box"><span>Nickname</span><b>Mommy</b></div>
+                    <div class="data-box"><span>Height Gap</span><b>23cm</b></div>
+                    <div class="data-box"><span>Habit</span><b>14h Sleep</b></div>
+                </div>
+            </div>
+            <div class="card" style="border-color: var(--accent);">
+    <h3 style="letter-spacing: 3px;">Memory Logs 📅</h3>
+    
+    <style>
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+        }
+        .timeline-date {
+            background: var(--accent);
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            min-width: 90px;
+            text-align: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            line-height: 1.2;
+        }
+        .timeline-content {
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            padding-bottom: 10px;
+            width: 100%;
+        }
+        .timeline-content b {
+            display: block;
+            font-size: 1rem;
+            color: var(--accent);
+        }
+        .timeline-content span {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: block;
+        }
+        .time-tag {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #fff;
+            opacity: 0.8;
+        }
+    </style>
+
+    <div class="timeline-item">
+        <div class="timeline-date">03 JUIL<br>2007</div>
+        <div class="timeline-content">
+            <b>My Birthday 👑</b>
+            <span class="time-tag">Time: 23:40</span>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="timeline-date">18 AOÛT<br>2008</div>
+        <div class="timeline-content">
+            <b>Her Birthday 🌸</b>
+            <span class="time-tag">Time: 07:50</span>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="timeline-date">21 JUIN<br>2025</div>
+        <div class="timeline-content">
+            <b>First Online Date 📱</b>
+            <span>Where it all started digitally.</span>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="timeline-date">19 AOÛT<br>2025</div>
+        <div class="timeline-content">
+            <b>Première Rencontre 👀</b>
+            <span class="time-tag">Time: 16:20</span>
+            <span>McQueen top & baggy jeans.</span>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="timeline-date">25 AOÛT<br>2025</div>
+        <div class="timeline-content">
+            <b>Cooking Date 🍝</b>
+            <span>Mastering the kitchen together.</span>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="timeline-date">28 AOÛT<br>2025</div>
+        <div class="timeline-content">
+            <b>Our First Kiss 💋</b>
+            <span class="time-tag">Time: 19:20</span>
+            <span>Core memory locked.</span>
+        </div>
+    </div>
+
+</div>
+
+            <div class="card">
+                <h3>Communication 📱</h3>
+                <div class="stat-row"><span>Frequency</span><span class="stat-val">MAXIMUM</span></div>
+                <div class="stat-row"><span>Type</span><span class="stat-val">Reel Spam</span></div>
+                <div class="stat-row"><span>Impact</span><span class="stat-val">Infinite</span></div>
+            </div>
+            <div class="card">
+                <h3>The Kitchen 🍝</h3>
+                <div class="stat-row"><span>Pink Pasta</span><span class="stat-val">5 Stars ⭐</span></div>
+                <div class="stat-row"><span>Chef Skill</span><span class="stat-val">Elite</span></div>
+            </div>
+            <div class="card">
+                <h3>Geography 📍</h3>
+                <div class="stat-row"><span>From</span><span>Nabeul</span></div>
+                <div class="stat-row"><span>To</span><span>Djerba</span></div>
+                <div class="stat-row"><span>Distance</span><span class="stat-val">~450 KM</span></div>
+            </div>
+        </div>
+
+        <div id="games" class="page">
+            <div class="card"><h3>1. Catch the Cat 🐱</h3><p>Score: <span id="s">0</span></p>
+                <div style="height: 280px; background: rgba(0,0,0,0.5); position: relative; border-radius: 20px; border: 1px solid var(--accent); touch-action: none;" id="cat-game">
+                    <div id="cat-target" onclick="catHit()" style="position: absolute; font-size: 70px; cursor: pointer;">🐱</div>
+                </div>
+            </div>
+            <div class="card"><h3>2. Pasta Cooker 🍝</h3><p id="p-text">Ready...</p><button class="btn-big" onclick="cook()">Add White Sauce</button></div>
+            <div class="card"><h3>3. Reel Spammer 📱</h3><p>Reels: <span id="rc">0</span></p><button class="btn-big" onclick="reel()">Send Reel</button></div>
+            <div class="card"><h3>4. Distance Popper 💥</h3><p>KM Left: <span id="km">450</span></p><button class="btn-big" onclick="pop()">Pop 10km</button></div>
+            <div class="card"><h3>5. Flower Grower 🌸</h3><div id="fl" style="font-size: 70px;">🌱</div><button class="btn-big" onclick="grow()">Water</button></div>
+            <div class="card"><h3>6. Truth Meter 🧪</h3><button class="btn-big" onclick="calc()">Check Match</button><h2 id="cr" style="font-size:4rem; color:var(--accent);"></h2></div>
+            <div class="card"><h3>7. Voucher Spinner 🎁</h3><button class="btn-big" onclick="spin()">Spin</button><p id="sr" style="font-size:1.8rem; color:var(--accent);"></p></div>
+            <div class="card"><h3>8. Wake Up! ⏰</h3><p id="wake">She is: Sleeping</p><button class="btn-big" onclick="wake()">Ring Alarm</button></div>
+            <div class="card"><h3>9. Memory Quiz 🧩</h3><button class="btn-big" onclick="quiz(this, true)">Kiss: Aug 28</button><button class="btn-big" onclick="quiz(this, false)">Kiss: Mar 21</button></div>
+            <div class="card"><h3>10. Vault 🔒</h3><input type="password" id="ps" class="mini-input" placeholder="Pin: 2103"><button class="btn-big" onclick="unlock()">Unlock</button><p id="sec" style="display:none; font-size:1.8rem; color:var(--accent);">Nahkouu forever! ❤️</p></div>
+        </div>
+<div id="budgets" class="page">
+    <div class="card" style="border-color: var(--accent);">
+        <h3 style="letter-spacing: 4px;">Quest Log 🎯</h3>
+        
+        <style>
+            .mission-card {
+                display: flex; align-items: center; 
+                background: rgba(255,255,255,0.03); 
+                margin-bottom: 15px; padding: 20px; 
+                border-radius: 25px; border: 1px solid rgba(197, 160, 89, 0.2);
+                position: relative; transition: 0.3s;
+                text-align: left;
+            }
+            .mission-card.done { border-left: 5px solid #00ff88; background: rgba(0, 255, 136, 0.05); }
+            .mission-card.yet { border-left: 5px solid #ff2d55; opacity: 0.7; }
+            
+            .checkbox {
+                width: 28px; height: 28px; border-radius: 8px;
+                border: 2px solid var(--accent); margin-right: 15px;
+                display: flex; align-items: center; justify-content: center; 
+                font-size: 16px; flex-shrink: 0;
+            }
+            .done .checkbox { background: #00ff88; border-color: #00ff88; color: #000; font-weight: bold; }
+            .yet .checkbox { background: transparent; color: transparent; border-color: #ff2d55; }
+            
+            .mission-emoji { font-size: 1.5rem; margin-right: 15px; }
+            .mission-text b { display: block; font-size: 1.1rem; color: #fff; line-height: 1.2; }
+            .mission-text span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+            
+            .done .mission-text span { color: #00ff88; }
+            .yet .mission-text span { color: #ff2d55; }
+        </style>
+
+        <div class="mission-card done">
+            <div class="checkbox">✓</div>
+            <div class="mission-emoji">🫂</div>
+            <div class="mission-text"><b>First Hug</b><span>Mission Accomplished</span></div>
+        </div>
+
+        <div class="mission-card done">
+            <div class="checkbox">✓</div>
+            <div class="mission-emoji">👀</div>
+            <div class="mission-text"><b>Eye Contact</b><span>Mission Accomplished</span></div>
+        </div>
+
+        <div class="mission-card done">
+            <div class="checkbox">✓</div>
+            <div class="mission-emoji">💋</div>
+            <div class="mission-text"><b>First Kiss</b><span>Mission Accomplished</span></div>
+        </div>
+
+        <div class="mission-card done">
+            <div class="checkbox">✓</div>
+            <div class="mission-emoji">🌹</div>
+            <div class="mission-text"><b>Real Date</b><span>Mission Accomplished</span></div>
+        </div>
+
+        <div class="mission-card done">
+            <div class="checkbox">✓</div>
+            <div class="mission-emoji">⚡</div>
+            <div class="mission-text"><b>Nhizik</b><span>Mission Accomplished</span></div>
+        </div>
+
+        <div class="mission-card done">
+            <div class="checkbox">✓</div>
+            <div class="mission-emoji">📸</div>
+            <div class="mission-text"><b>Photos & Videos</b><span>Mission Accomplished</span></div>
+        </div>
+
+        <div class="mission-card done">
+            <div class="checkbox">✓</div>
+            <div class="mission-emoji">🌸</div>
+            <div class="mission-text"><b>Bouquet de fleurs</b><span>Mission Accomplished</span></div>
+        </div>
+
+        <div class="mission-card yet">
+            <div class="checkbox"></div>
+            <div class="mission-emoji">💍</div>
+            <div class="mission-text"><b>5otba</b><span>Locked / Not Yet</span></div>
+        </div>
+
+        <div class="mission-card yet">
+            <div class="checkbox"></div>
+            <div class="mission-emoji">🎓</div>
+            <div class="mission-text"><b>Our Graduation</b><span>Locked / Not Yet</span></div>
+        </div>
+
+        <div class="mission-card yet">
+            <div class="checkbox"></div>
+            <div class="mission-emoji">🚗</div>
+            <div class="mission-text"><b>Our First Car</b><span>Locked / Not Yet</span></div>
+        </div>
+
+        <div class="mission-card yet">
+            <div class="checkbox"></div>
+            <div class="mission-emoji">🏠</div>
+            <div class="mission-text"><b>Marriage & Baby</b><span>Locked / Not Yet</span></div>
+        </div>
+
+        <div class="mission-card yet">
+            <div class="checkbox"></div>
+            <div class="mission-emoji">☁️</div>
+            <div class="mission-text"><b>Sleeping Together</b><span>Locked / Not Yet</span></div>
+        </div>
+
+    </div>
+</div>
+
+        <div id="account" class="page">
+            <div class="card">
+                <div class="profile-ring">👑</div>
+                <h2 style="color: var(--accent); margin: 10px 0 5px;">Fatma <span class="rank-badge">ELITE</span></h2>
+                <p style="color: var(--text-dim); font-size: 0.9rem;">Verified Heart Owner</p>
+            </div>
+            <div class="card" style="border: 1px solid var(--accent); background: linear-gradient(180deg, var(--secondary), #000);">
+    <h3 style="font-size: 1.2rem; letter-spacing: 3px;">Subject Analysis ⚡</h3>
+    
+    <style>
+        .ego-stat { text-align: left; margin-bottom: 15px; }
+        .ego-label { display: flex; justify-content: space-between; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; color: var(--text-dim); }
+        .ego-bar { height: 8px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; border: 1px solid rgba(197, 160, 89, 0.2); }
+        .ego-fill { height: 100%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+        
+        .special-badge { 
+            display: inline-block; background: rgba(0, 255, 136, 0.1); color: #00ff88; 
+            padding: 5px 15px; border-radius: 15px; font-size: 0.7rem; font-weight: bold; margin-top: 10px;
+        }
+    </style>
+
+    <div class="ego-stat">
+        <div class="ego-label"><span>Beauty Level</span><span>100%</span></div>
+        <div class="ego-bar"><div class="ego-fill" style="width: 100%;"></div></div>
+    </div>
+
+    <div class="ego-stat">
+        <div class="ego-label"><span>Attitude (Mommy Vibe)</span><span>99.9%</span></div>
+        <div class="ego-bar"><div class="ego-fill" style="width: 99.9%;"></div></div>
+    </div>
+
+    <div class="ego-stat">
+        <div class="ego-label"><span>Intelligence</span><span>OVERLOAD</span></div>
+        <div class="ego-bar"><div class="ego-fill" style="width: 100%; background: #00ff88; box-shadow: 0 0 10px #00ff88;"></div></div>
+    </div>
+
+    <div class="ego-stat">
+        <div class="ego-label"><span>Cutness while sleeping</span><span>1000%</span></div>
+        <div class="ego-bar"><div class="ego-fill" style="width: 100%;"></div></div>
+    </div>
+
+    <div class="special-badge">STATUS: THE ONLY ONE ❤️</div>
+    <div class="special-badge" style="color: var(--accent); background: rgba(197, 160, 89, 0.1);">RANK: GODDESS</div>
+</div>
+
+            <div class="card" style="text-align: left;">
+                <h3 style="text-align: center;">Profile Stats</h3>
+                <div class="stat-row"><span>User ID</span><span class="stat-val">#NAHKOUU-2103</span></div>
+                <div class="stat-row"><span>Joined</span><span class="stat-val">March 21st</span></div>
+                <div class="stat-row"><span>Security</span><span class="stat-val">Encrypted ❤️</span></div>
+                <div class="stat-row"><span>System Status</span><span class="stat-val">In Love</span></div>
+            </div>
+            <div class="card" style="border: 2px solid var(--accent); background: rgba(197, 160, 89, 0.02);">
+                <h3>Hamid's Note</h3>
+                <p style="font-size: 1.1rem; font-style: italic; color: #eee; line-height: 1.6;">
+                    "This system belongs only to you. You are the only admin of my world. No one else has the password."
+                </p>
+                <button class="btn-big" style="background: var(--accent); color: #000;" onclick="location.reload()">Terminate Session (Logout)</button>
+            </div>
+        </div>
+    </div>
+    <nav class="nav">
+        <div class="nav-item active" onclick="show('home', this)"><div>🏠</div><span>Home</span></div>
+        <div class="nav-item" onclick="show('data', this)"><div>📊</div><span>Data</span></div>
+        <div class="nav-item" onclick="show('budgets', this)"><div>💰</div><span>Roadmap</span></div>
+        <div class="nav-item" onclick="show('games', this)"><div>🎮</div><span>Games</span></div>
+        <div class="nav-item" onclick="show('account', this)"><div>👤</div><span>Account</span></div>
+    </nav>
+</div>
+
+<script>
+    function checkGate() {
+        if(document.getElementById('main-pass').value === '2103') {
+            document.getElementById('gatekeeper').style.opacity = '0';
+            setTimeout(() => { document.getElementById('gatekeeper').style.display = 'none'; document.getElementById('main-site').style.display = 'block'; setTimeout(() => { document.getElementById('main-site').style.opacity = '1'; }, 50); }, 800);
+        } else { alert("Wrong Anniversary Pin!"); }
+    }
+    function show(p, el) {
+        document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
+        document.getElementById(p).classList.add('active');
+        el.classList.add('active'); window.scrollTo(0,0);
+    }
+
+    let currentLyric = 0;
+    const lyrics = document.querySelectorAll('.lyric-line');
+    function rotateLyrics() {
+        lyrics[currentLyric].classList.remove('active-lyric');
+        currentLyric = (currentLyric + 1) % lyrics.length;
+        lyrics[currentLyric].classList.add('active-lyric');
+    }
+    setInterval(rotateLyrics, 3000); 
+
+    let score=0; function catHit(){ score++; document.getElementById('s').innerText=score; const c=document.getElementById('cat-target'); c.style.left=Math.random()*70+'%'; c.style.top=Math.random()*70+'%'; }
+    let pS=0; function cook(){ pS++; document.getElementById('p-text').innerText="Mixing... "+pS+"%"; if(pS>=10) document.getElementById('p-text').innerText="Pink Pasta Ready! 🍝"; }
+    let rS=0; function reel(){ rS++; document.getElementById('rc').innerText=rS; }
+    let d=450; function pop(){ if(d>0) d-=10; document.getElementById('km').innerText=d; }
+    let f=0; function grow(){ const s=['🌱','🌿','🌸','💐']; if(f<3) f++; document.getElementById('fl').innerText=s[f]; }
+    function calc(){ document.getElementById('cr').innerText="1000000%"; }
+    function spin(){ const g=["Tokyo Date","Long Hug","Cat Hug","New Perfume"]; document.getElementById('sr').innerText="WIN: "+g[Math.floor(Math.random()*g.length)]; }
+
+    function wake() { document.getElementById('wake').innerText="Still Sleeping... Zzz"; }
+    function quiz(b,c) { b.innerText=c?"YES! ❤️":"WRONG!"; }
+    function unlock() { if(document.getElementById('ps').value=='2103') document.getElementById('sec').style.display='block'; }
+
+    function update(){
+        const ann=new Date("March 21, 2026").getTime();
+        const bdy=new Date("August 18, 2008 07:50:00").getTime();
+        const now=new Date().getTime();
+
+        document.getElementById('countdown').innerText=Math.floor((ann-now)/(1000*60*60*24))+"d";
+        document.getElementById('fatma-sec').innerText="ELITE LOG: "+Math.floor((now-bdy)/1000).toLocaleString()+"s";
+    }
+
+    setInterval(update, 1000);
+    update(); catHit();
+</script>
+</body>
+</html>
